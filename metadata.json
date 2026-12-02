@@ -1,0 +1,6 @@
+{
+  "name": "Northgate Digital — Business & Service Studio",
+  "description": "Modern business websites, local search visibility, and automated client booking systems built for service companies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

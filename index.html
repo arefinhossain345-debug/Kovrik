@@ -1,0 +1,1929 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kovrik Digital — Business &amp; Service Studio</title>
+    <meta
+      name="description"
+      content="Modern business websites, local search visibility, and automated client booking systems built for service companies."
+    />
+    <meta property="og:title" content="Kovrik Digital — Business &amp; Service Studio" />
+    <meta
+      property="og:description"
+      content="Modern business websites, local search visibility, and automated client booking systems built for service companies."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts: Plus Jakarta Sans (Display), DM Sans (Body), JetBrains Mono (Tabular Stats) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+            },
+            colors: {
+              navy: {
+                950: '#071426',
+                900: '#0B1E3B',
+                800: '#122B52',
+                700: '#1B3B6F',
+              },
+              cobalt: {
+                600: '#1D4ED8',
+                700: '#1E40AF',
+              },
+            },
+            transitionTimingFunction: {
+              settle: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Accessible accordion panel transition */
+      .faq-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 200ms cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+        opacity: 0;
+      }
+
+      .faq-item[data-open='true'] .faq-panel {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+
+      .faq-panel-inner {
+        overflow: hidden;
+      }
+
+      .faq-icon {
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .faq-item[data-open='true'] .faq-icon {
+        transform: rotate(45deg);
+      }
+
+      /* Reduced motion compliance */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-white text-slate-900 font-sans antialiased selection:bg-cobalt-600 selection:text-white">
+    <!-- 1. Sticky Navbar (Strict 3-Zone Top Bar Contract) -->
+    <header
+      class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80"
+    >
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <!-- Zone 1: Single-line Brand Wordmark -->
+        <a
+          href="#top"
+          class="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-navy-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded-md py-1"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            class="shrink-0"
+          >
+            <rect width="24" height="24" rx="6" fill="#0B1E3B" />
+            <path
+              d="M8.5 7V17M15.5 7L9.5 12L15.5 17"
+              stroke="#FFFFFF"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Kovrik</span>
+        </a>
+
+        <!-- Zone 2: Concise Single-Line Navigation Links -->
+        <nav
+          aria-label="Primary"
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+        >
+          <a
+            href="#services"
+            class="hover:text-navy-900 underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded px-1 py-1"
+          >
+            Services
+          </a>
+          <a
+            href="#why-us"
+            class="hover:text-navy-900 underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded px-1 py-1"
+          >
+            Why Us
+          </a>
+          <a
+            href="#pricing"
+            class="hover:text-navy-900 underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded px-1 py-1"
+          >
+            Pricing
+          </a>
+          <a
+            href="#faq"
+            class="hover:text-navy-900 underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded px-1 py-1"
+          >
+            FAQ
+          </a>
+          <a
+            href="#contact"
+            class="hover:text-navy-900 underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded px-1 py-1"
+          >
+            Contact
+          </a>
+        </nav>
+
+        <!-- Zone 3: Single Primary Action (+ Mobile Menu Toggle on small viewports) -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="#contact"
+            class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-navy-900 hover:bg-cobalt-700 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cobalt-600"
+          >
+            Get Started
+          </a>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
+            class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-navy-900 hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600"
+          >
+            <svg
+              id="mobile-menu-icon-open"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+            <svg
+              id="mobile-menu-icon-close"
+              class="hidden"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1"
+      >
+        <a
+          href="#services"
+          class="mobile-nav-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded-lg"
+        >
+          Services
+        </a>
+        <a
+          href="#why-us"
+          class="mobile-nav-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded-lg"
+        >
+          Why Us
+        </a>
+        <a
+          href="#pricing"
+          class="mobile-nav-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded-lg"
+        >
+          Pricing
+        </a>
+        <a
+          href="#faq"
+          class="mobile-nav-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded-lg"
+        >
+          FAQ
+        </a>
+        <a
+          href="#contact"
+          class="mobile-nav-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-50 rounded-lg"
+        >
+          Contact
+        </a>
+        <div class="pt-2">
+          <a
+            href="#contact"
+            class="mobile-nav-link flex items-center justify-center w-full px-4 py-3 text-sm font-semibold text-white bg-navy-900 hover:bg-cobalt-700 rounded-lg"
+          >
+            Get Started
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 2. Hero Section + Modern Stats Bar -->
+      <section class="bg-slate-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 lg:pt-20 lg:pb-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <!-- Hero Copy -->
+            <div class="lg:col-span-7 flex flex-col justify-center">
+              <p class="text-sm font-medium text-cobalt-700 tracking-normal mb-4">
+                Digital Systems for Local &amp; Service Businesses
+              </p>
+
+              <h1
+                class="font-display font-bold text-navy-900 tracking-tight text-balance leading-[1.08]"
+                style="font-size: clamp(2.25rem, 4vw, 3.65rem)"
+              >
+                Websites and booking engines built to win local customers.
+              </h1>
+
+              <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                We design fast, conversion-focused websites, optimize your local Google visibility,
+                and automate quote inquiries so service teams spend less time chasing leads and more
+                time serving clients.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="#contact"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-navy-900 hover:bg-cobalt-700 rounded-lg transition-all duration-150 ease-settle hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cobalt-600"
+                >
+                  <span>Book Free Consultation</span>
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </a>
+
+                <a
+                  href="#services"
+                  class="inline-flex items-center justify-center px-6 py-3.5 text-sm sm:text-base font-semibold text-navy-900 bg-white border border-slate-300 hover:border-navy-900 hover:bg-slate-50 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cobalt-600"
+                >
+                  View Services
+                </a>
+              </div>
+
+              <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-500">
+                <span>Bangladesh &amp; Global Remote</span>
+                <span aria-hidden="true">·</span>
+                <span>Fixed Project Pricing</span>
+                <span aria-hidden="true">·</span>
+                <span>100% Ownership on Launch</span>
+              </div>
+            </div>
+
+            <!-- Hero Visual Carrier (16:9 / full-height stretch with zero-broken-image fallback) -->
+            <div class="lg:col-span-5">
+              <div
+                class="relative h-full min-h-[280px] lg:min-h-[420px] rounded-xl overflow-hidden border border-slate-200 bg-navy-900"
+              >
+                <!-- Styled CSS/SVG Fallback underneath image -->
+                <div
+                  class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white"
+                  aria-hidden="true"
+                >
+                  <svg
+                    width="48"
+                    height="48"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    class="text-blue-300 mb-3"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M3 9h18M9 21V9" />
+                  </svg>
+                  <p class="font-display font-semibold text-base text-white">Kovrik Advisory Studio</p>
+                  <p class="text-xs text-slate-300 mt-1">Web Architecture &amp; Local Growth</p>
+                </div>
+
+                <img
+                  src="/src/assets/images/hero_business_studio_1796216725112.jpg"
+                  alt="Kovrik Digital consultants reviewing service business growth architecture in a sunlit glass-walled studio"
+                  referrerpolicy="no-referrer"
+                  class="relative z-10 w-full h-full object-cover"
+                  onerror="this.style.display='none'"
+                />
+
+                <!-- Measured contrast scrim & concise architectural caption -->
+                <div
+                  class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-navy-950/90 via-navy-950/50 to-transparent p-6"
+                >
+                  <p class="text-xs font-medium text-blue-200 tracking-wide">
+                    Recent Client Benchmark
+                  </p>
+                  <p class="mt-1 font-display text-base font-semibold text-white">
+                    +142% Qualified Service Calls in 90 Days
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Modern Stats Bar (4-Column Full-Width Strip in Deep Navy) -->
+        <div class="bg-navy-900 text-white border-t border-navy-800">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <dl
+              class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10"
+            >
+              <div class="py-6 pr-4 lg:pr-8">
+                <dt class="text-xs sm:text-sm text-slate-300">Projects Delivered</dt>
+                <dd class="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-white">
+                  140+
+                </dd>
+                <dd class="mt-0.5 text-xs text-slate-400">Across 18 local service trades</dd>
+              </div>
+
+              <div class="py-6 pl-4 lg:px-8">
+                <dt class="text-xs sm:text-sm text-slate-300">Support Coverage</dt>
+                <dd class="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-white">
+                  24/7
+                </dd>
+                <dd class="mt-0.5 text-xs text-slate-400">Active monitoring &amp; quick fixes</dd>
+              </div>
+
+              <div class="py-6 pr-4 lg:px-8">
+                <dt class="text-xs sm:text-sm text-slate-300">Fast Delivery</dt>
+                <dd class="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-white">
+                  14 Days
+                </dd>
+                <dd class="mt-0.5 text-xs text-slate-400">Average brief-to-launch window</dd>
+              </div>
+
+              <div class="py-6 pl-4 lg:pl-8">
+                <dt class="text-xs sm:text-sm text-slate-300">Client Retention</dt>
+                <dd class="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-white">
+                  98%
+                </dd>
+                <dd class="mt-0.5 text-xs text-slate-400">Long-term partner satisfaction</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Services Section (Asymmetric Bento Grid, 4 Clean Cards) -->
+      <section id="services" class="bg-white py-20 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl">
+            <p class="text-sm font-semibold text-cobalt-700">Core Services</p>
+            <h2
+              class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy-900 text-balance"
+            >
+              Everything your business needs to turn searches into booked work.
+            </h2>
+            <p class="mt-4 text-base text-slate-600 leading-relaxed">
+              No bloated agency retainers or fragmented vendors. Each engagement delivers measurable
+              speed, clear service positioning, and reliable lead capture.
+            </p>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Service Card 1 (Wide) -->
+            <article
+              class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-7 sm:p-8 transition-all duration-200 ease-settle hover:border-navy-700/40 hover:-translate-y-0.5"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <div
+                  class="w-11 h-11 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-navy-900 shrink-0"
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs font-medium text-slate-400 tabular-nums">01</span>
+              </div>
+
+              <h3 class="mt-6 font-display text-xl font-bold text-navy-900">
+                01. Conversion Web Design
+              </h3>
+              <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Custom mobile-first websites engineered to load under a second and guide local
+                visitors straight to calling or requesting an estimate.
+              </p>
+
+              <ul class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Mobile-first responsive layout</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Clear service &amp; pricing copywriting</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Sub-second Core Web Vitals</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>WCAG AA accessible navigation</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Service Card 2 (Compact) -->
+            <article
+              class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-7 sm:p-8 transition-all duration-200 ease-settle hover:border-navy-700/40 hover:-translate-y-0.5"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <div
+                  class="w-11 h-11 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-navy-900 shrink-0"
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs font-medium text-slate-400 tabular-nums">02</span>
+              </div>
+
+              <h3 class="mt-6 font-display text-xl font-bold text-navy-900">
+                02. Local Search &amp; Maps
+              </h3>
+              <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Structured on-page SEO and Google Business optimization so neighborhood buyers find
+                your company before competitors.
+              </p>
+
+              <ul class="mt-6 pt-5 border-t border-slate-100 space-y-3 text-sm text-slate-700">
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>LocalBusiness schema markup</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Service-area landing pages</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Google Business Profile tune-up</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Service Card 3 (Compact) -->
+            <article
+              class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-7 sm:p-8 transition-all duration-200 ease-settle hover:border-navy-700/40 hover:-translate-y-0.5"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <div
+                  class="w-11 h-11 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-navy-900 shrink-0"
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs font-medium text-slate-400 tabular-nums">03</span>
+              </div>
+
+              <h3 class="mt-6 font-display text-xl font-bold text-navy-900">
+                03. Lead &amp; Booking Automation
+              </h3>
+              <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Capture inquiries around the clock with instant SMS/email alerts, smart quote forms,
+                and calendar scheduling.
+              </p>
+
+              <ul class="mt-6 pt-5 border-t border-slate-100 space-y-3 text-sm text-slate-700">
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Instant WhatsApp &amp; email routing</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Self-serve consultation booking</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Automated client confirmation</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Service Card 4 (Wide) -->
+            <article
+              class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-7 sm:p-8 transition-all duration-200 ease-settle hover:border-navy-700/40 hover:-translate-y-0.5"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <div
+                  class="w-11 h-11 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-navy-900 shrink-0"
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs font-medium text-slate-400 tabular-nums">04</span>
+              </div>
+
+              <h3 class="mt-6 font-display text-xl font-bold text-navy-900">
+                04. Managed Hosting &amp; Ongoing Care
+              </h3>
+              <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Keep your site secure, backed up, and up to date with fast edge hosting and
+                same-business-day content updates whenever your offers change.
+              </p>
+
+              <ul class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Managed SSL &amp; daily backups</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Same-day text &amp; photo updates</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Monthly call &amp; form reporting</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Direct Slack, email &amp; phone support</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Why Choose Us / 3-Step Workflow + Adjacent Proof -->
+      <section id="why-us" class="bg-slate-50 border-y border-slate-200 py-20 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-stretch">
+            <!-- Left Column: Strategy Visual + Adjacent Attributable Outcome -->
+            <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+              <div
+                class="relative rounded-xl overflow-hidden border border-slate-200 bg-navy-900 aspect-[4/3]"
+              >
+                <div
+                  class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-navy-900 to-navy-800 text-white"
+                  aria-hidden="true"
+                >
+                  <p class="font-display font-semibold text-base">3-Step Execution Blueprint</p>
+                  <p class="text-xs text-slate-300 mt-1">Audit · Build · Launch</p>
+                </div>
+                <img
+                  src="/src/assets/images/process_strategy_desk_1796216725895.jpg"
+                  alt="Business strategists reviewing website wireframes and conversion metrics at a bright oak desk"
+                  referrerpolicy="no-referrer"
+                  class="relative z-10 w-full h-full object-cover"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+
+              <!-- Claim-to-Proof Adjacent Evidence -->
+              <figure class="bg-white border border-slate-200 rounded-xl p-6">
+                <blockquote class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                  “Before Kovrik rebuilt our site, customers struggled to book emergency service on
+                  their phones. Within 90 days of launch, our qualified inbound calls rose 142% and
+                  our dispatch team saved six hours a week.”
+                </blockquote>
+                <figcaption class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+                  <div>
+                    <p class="font-display text-sm font-bold text-navy-900">Daniel Rivera</p>
+                    <p class="text-xs text-slate-500">Owner, Rivera Plumbing &amp; Heating</p>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-cobalt-700 tabular-nums shrink-0">
+                    +142% Calls / 90d
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Right Column: 3-Step Process -->
+            <div class="lg:col-span-7 flex flex-col justify-center">
+              <p class="text-sm font-semibold text-cobalt-700">Why Choose Us &amp; Process</p>
+              <h2
+                class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy-900 text-balance"
+              >
+                A practical three-step workflow from audit to live leads.
+              </h2>
+              <p class="mt-4 text-base text-slate-600 leading-relaxed max-w-2xl">
+                Most agencies drag simple builds out for months. Our structured sprint process gets
+                your business online in two weeks with zero guesswork.
+              </p>
+
+              <ol class="mt-10 space-y-8">
+                <li class="flex gap-5">
+                  <div class="flex flex-col items-center shrink-0">
+                    <span
+                      class="w-10 h-10 rounded-full bg-navy-900 text-white font-mono text-sm font-semibold flex items-center justify-center tabular-nums"
+                    >
+                      01
+                    </span>
+                    <span class="w-px h-full bg-slate-200 mt-3" aria-hidden="true"></span>
+                  </div>
+                  <div class="pb-2">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <h3 class="font-display text-lg font-bold text-navy-900">
+                        Discovery &amp; Local Audit
+                      </h3>
+                      <span class="text-xs font-medium text-slate-500">Days 1–3</span>
+                    </div>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      We examine your current site, top local competitors, and highest-margin
+                      services during a 30-minute kickoff call, then deliver a plain-English project
+                      blueprint.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="flex gap-5">
+                  <div class="flex flex-col items-center shrink-0">
+                    <span
+                      class="w-10 h-10 rounded-full bg-navy-900 text-white font-mono text-sm font-semibold flex items-center justify-center tabular-nums"
+                    >
+                      02
+                    </span>
+                    <span class="w-px h-full bg-slate-200 mt-3" aria-hidden="true"></span>
+                  </div>
+                  <div class="pb-2">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <h3 class="font-display text-lg font-bold text-navy-900">
+                        Design, Copywriting &amp; Build
+                      </h3>
+                      <span class="text-xs font-medium text-slate-500">Days 4–11</span>
+                    </div>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      We write customer-ready copy, craft a responsive layout tailored to your brand,
+                      and wire up your quote forms, WhatsApp chat, and booking links on a private
+                      staging URL.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="flex gap-5">
+                  <div class="flex flex-col items-center shrink-0">
+                    <span
+                      class="w-10 h-10 rounded-full bg-cobalt-600 text-white font-mono text-sm font-semibold flex items-center justify-center tabular-nums"
+                    >
+                      03
+                    </span>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <h3 class="font-display text-lg font-bold text-navy-900">
+                        Launch, Speed QA &amp; Support
+                      </h3>
+                      <span class="text-xs font-medium text-slate-500">Days 12–14</span>
+                    </div>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      After your sign-off, we deploy to your custom domain, verify SSL, submit your
+                      sitemap to Google Search Console, and hand over full credentials with ongoing
+                      support ready.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Transparent Pricing Section (3 Tiers: Basic, Standard Highlighted, Premium) -->
+      <section id="pricing" class="bg-white py-20 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mx-auto text-center">
+            <p class="text-sm font-semibold text-cobalt-700">Transparent Pricing</p>
+            <h2
+              class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy-900 text-balance"
+            >
+              Fixed project pricing with clear deliverables.
+            </h2>
+            <p class="mt-4 text-base text-slate-600 leading-relaxed">
+              Every package includes mobile-first engineering, contact form routing, and full source
+              ownership. No hidden hourly markups.
+            </p>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+            <!-- Tier 1: Basic -->
+            <div
+              class="bg-white border border-slate-200 rounded-xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-200 ease-settle hover:border-navy-700/40"
+            >
+              <div>
+                <p class="text-xs font-semibold text-slate-500">Starter Presence</p>
+                <h3 class="mt-1.5 font-display text-2xl font-bold text-navy-900">Basic</h3>
+                <p class="mt-2 text-sm text-slate-600">
+                  Ideal for solo tradespeople and new local practices launching fast.
+                </p>
+
+                <div class="mt-6 pb-6 border-b border-slate-100 flex items-baseline gap-2">
+                  <span class="font-display text-4xl font-bold text-navy-900 tabular-nums">
+                    $950
+                  </span>
+                  <span class="text-sm text-slate-500">one-time project</span>
+                </div>
+
+                <ul class="mt-6 space-y-3.5 text-sm text-slate-700">
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>High-converting single landing page (up to 6 sections)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Mobile-first responsive layout &amp; speed optimization</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Validated contact form + WhatsApp quick button</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>On-page SEO meta tags &amp; SSL setup</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>7-day launch turnaround &amp; 14 days post-launch support</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                data-select-plan="Basic ($950)"
+                class="mt-8 w-full py-3 px-4 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 hover:border-navy-900 text-sm font-semibold text-navy-900 transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600"
+              >
+                Select Basic Plan
+              </button>
+            </div>
+
+            <!-- Tier 2: Standard (Highlighted as Most Popular) -->
+            <div
+              class="bg-navy-900 text-white border border-navy-800 rounded-xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-200 ease-settle hover:-translate-y-0.5"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-xs font-semibold text-blue-300">Most Popular</p>
+                  <span class="font-mono text-xs text-slate-400 tabular-nums">Best Value</span>
+                </div>
+                <h3 class="mt-1.5 font-display text-2xl font-bold text-white">Standard</h3>
+                <p class="mt-2 text-sm text-slate-300">
+                  Built for growing service companies competing to win local search traffic.
+                </p>
+
+                <div class="mt-6 pb-6 border-b border-white/15 flex items-baseline gap-2">
+                  <span class="font-display text-4xl font-bold text-white tabular-nums">
+                    $1,850
+                  </span>
+                  <span class="text-sm text-slate-300">one-time project</span>
+                </div>
+
+                <ul class="mt-6 space-y-3.5 text-sm text-slate-100">
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Up to 5 custom pages (Home, Services, Areas, About, Contact)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Full conversion copywriting tailored to your local market</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Google Business Profile &amp; LocalBusiness schema setup</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Online consultation calendar &amp; CRM lead routing</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>14-day launch turnaround &amp; 30 days priority support</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                data-select-plan="Standard ($1,850)"
+                class="mt-8 w-full py-3 px-4 rounded-lg bg-white hover:bg-blue-50 text-sm font-semibold text-navy-900 transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 focus-visible:ring-white"
+              >
+                Select Standard Plan
+              </button>
+            </div>
+
+            <!-- Tier 3: Premium -->
+            <div
+              class="bg-white border border-slate-200 rounded-xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-200 ease-settle hover:border-navy-700/40"
+            >
+              <div>
+                <p class="text-xs font-semibold text-slate-500">Multi-Location Scale</p>
+                <h3 class="mt-1.5 font-display text-2xl font-bold text-navy-900">Premium</h3>
+                <p class="mt-2 text-sm text-slate-600">
+                  For established teams expanding across multiple cities or service lines.
+                </p>
+
+                <div class="mt-6 pb-6 border-b border-slate-100 flex items-baseline gap-2">
+                  <span class="font-display text-4xl font-bold text-navy-900 tabular-nums">
+                    $3,200
+                  </span>
+                  <span class="text-sm text-slate-500">one-time project</span>
+                </div>
+
+                <ul class="mt-6 space-y-3.5 text-sm text-slate-700">
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Up to 12 custom pages including dedicated city/service hubs</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Interactive instant quote estimator or multi-step intake</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Automated SMS follow-ups &amp; call-tracking integration</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Competitor keyword research &amp; quarterly roadmap</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>60 days priority support &amp; team training session</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                data-select-plan="Premium ($3,200)"
+                class="mt-8 w-full py-3 px-4 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 hover:border-navy-900 text-sm font-semibold text-navy-900 transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600"
+              >
+                Select Premium Plan
+              </button>
+            </div>
+          </div>
+
+          <p class="mt-8 text-center text-sm text-slate-500">
+            Optional Managed Care &amp; Hosting: <strong class="font-semibold text-navy-900 tabular-nums">$95/month</strong>
+            <span aria-hidden="true"> · </span>
+            <span>Month-to-month, cancel anytime.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. Interactive FAQ Accordion -->
+      <section id="faq" class="bg-slate-50 border-t border-slate-200 py-20 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <div class="lg:col-span-4">
+              <p class="text-sm font-semibold text-cobalt-700">Frequently Asked Questions</p>
+              <h2
+                class="mt-2 font-display text-3xl font-bold tracking-tight text-navy-900 text-balance"
+              >
+                Clear answers before we start.
+              </h2>
+              <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Have a question about timelines, ownership, or custom integrations? Reach out
+                directly and we will give you a straightforward answer.
+              </p>
+              <a
+                href="#contact"
+                class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cobalt-700 hover:text-navy-900 transition-colors"
+              >
+                <span>Ask a specific question</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="lg:col-span-8 space-y-3" id="faq-accordion">
+              <!-- FAQ 1 (Open by default) -->
+              <div
+                class="faq-item bg-white border border-slate-200 rounded-xl"
+                data-open="true"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded="true"
+                    aria-controls="faq-panel-1"
+                    id="faq-btn-1"
+                    class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-display text-base sm:text-lg font-semibold text-navy-900 hover:text-cobalt-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded-xl"
+                  >
+                    <span>How long does it take to launch a new website?</span>
+                    <svg
+                      class="faq-icon shrink-0 text-slate-500"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                </h3>
+                <div
+                  id="faq-panel-1"
+                  role="region"
+                  aria-labelledby="faq-btn-1"
+                  class="faq-panel"
+                >
+                  <div class="faq-panel-inner">
+                    <p class="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      Basic single-page builds launch within 7 business days after our kickoff call.
+                      Standard multi-page business websites typically launch in 14 days, and larger
+                      multi-location builds take 3 to 4 weeks depending on content sign-off.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 2 -->
+              <div
+                class="faq-item bg-white border border-slate-200 rounded-xl"
+                data-open="false"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-2"
+                    id="faq-btn-2"
+                    class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-display text-base sm:text-lg font-semibold text-navy-900 hover:text-cobalt-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded-xl"
+                  >
+                    <span>Do I own my domain, website code, and content?</span>
+                    <svg
+                      class="faq-icon shrink-0 text-slate-500"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                </h3>
+                <div
+                  id="faq-panel-2"
+                  role="region"
+                  aria-labelledby="faq-btn-2"
+                  class="faq-panel"
+                >
+                  <div class="faq-panel-inner">
+                    <p class="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      Yes, 100%. Once final payment is complete, you own your domain registration,
+                      design assets, copy, and source files outright. We never lock clients into
+                      proprietary platforms or hold domains hostage.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 3 -->
+              <div
+                class="faq-item bg-white border border-slate-200 rounded-xl"
+                data-open="false"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-3"
+                    id="faq-btn-3"
+                    class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-display text-base sm:text-lg font-semibold text-navy-900 hover:text-cobalt-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded-xl"
+                  >
+                    <span>Do you write the website copy or do I have to provide it?</span>
+                    <svg
+                      class="faq-icon shrink-0 text-slate-500"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                </h3>
+                <div
+                  id="faq-panel-3"
+                  role="region"
+                  aria-labelledby="faq-btn-3"
+                  class="faq-panel"
+                >
+                  <div class="faq-panel-inner">
+                    <p class="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      We handle the writing for you. Using notes from our 30-minute discovery call,
+                      we draft clear, persuasive service descriptions, FAQs, and calls to action
+                      that you simply review and approve.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 4 -->
+              <div
+                class="faq-item bg-white border border-slate-200 rounded-xl"
+                data-open="false"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-4"
+                    id="faq-btn-4"
+                    class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-display text-base sm:text-lg font-semibold text-navy-900 hover:text-cobalt-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded-xl"
+                  >
+                    <span>How do payments and revisions work?</span>
+                    <svg
+                      class="faq-icon shrink-0 text-slate-500"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                </h3>
+                <div
+                  id="faq-panel-4"
+                  role="region"
+                  aria-labelledby="faq-btn-4"
+                  class="faq-panel"
+                >
+                  <div class="faq-panel-inner">
+                    <p class="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      Projects are split 50% upfront to reserve your sprint slot and 50% only after
+                      you approve the completed staging site. Two structured rounds of revisions are
+                      included in every tier.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ 5 -->
+              <div
+                class="faq-item bg-white border border-slate-200 rounded-xl"
+                data-open="false"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-5"
+                    id="faq-btn-5"
+                    class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-display text-base sm:text-lg font-semibold text-navy-900 hover:text-cobalt-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 rounded-xl"
+                  >
+                    <span>What happens if I need updates after the site goes live?</span>
+                    <svg
+                      class="faq-icon shrink-0 text-slate-500"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                </h3>
+                <div
+                  id="faq-panel-5"
+                  role="region"
+                  aria-labelledby="faq-btn-5"
+                  class="faq-panel"
+                >
+                  <div class="faq-panel-inner">
+                    <p class="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      Every tier includes post-launch support for minor tweaks. Afterward, you can
+                      opt into our $95/month Managed Care plan for hosting, backups, and same-day
+                      content updates, or request one-off updates anytime.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Contact Section (Validated Form + Instant Confirmation Alert) -->
+      <section id="contact" class="bg-navy-900 text-white py-20 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+            <!-- Contact Details -->
+            <div class="lg:col-span-5">
+              <p class="text-sm font-semibold text-blue-300">Start Your Project</p>
+              <h2
+                class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance"
+              >
+                Book your free 30-minute consultation.
+              </h2>
+              <p class="mt-4 text-base text-slate-300 leading-relaxed">
+                Tell us a bit about your business and goals. We will reply within one business day
+                with practical recommendations and a clear timeline.
+              </p>
+
+              <dl class="mt-10 space-y-5 border-t border-white/15 pt-8 text-sm">
+                <div>
+                  <dt class="text-slate-400">Direct Email</dt>
+                  <dd class="mt-1 font-medium text-white">
+                    <a
+                      href="mailto:arefinhossain345@gmail.com"
+                      class="hover:text-blue-300 transition-colors"
+                    >
+                      arefinhossain345@gmail.com
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-slate-400">Phone &amp; WhatsApp</dt>
+                  <dd class="mt-1 font-medium text-white tabular-nums">
+                    <a href="tel:+8801701464766" class="hover:text-blue-300 transition-colors">
+                      +8801701464766
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-slate-400">Office Hours</dt>
+                  <dd class="mt-1 text-slate-200">
+                    Every day, 7:00 PM – 10:00 PM (Bangladesh Time, BST)
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Contact Form Card -->
+            <div class="lg:col-span-7">
+              <div class="bg-white text-slate-900 rounded-xl p-6 sm:p-8 border border-slate-200">
+                <!-- Instant Confirmation Alert (Hidden until valid submission) -->
+                <div
+                  id="contact-success"
+                  role="status"
+                  aria-live="polite"
+                  class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-6"
+                >
+                  <div class="flex items-start gap-3.5">
+                    <div
+                      class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0"
+                    >
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </div>
+                    <div class="flex-1">
+                      <h3 class="font-display text-lg font-bold text-emerald-950">
+                        Inquiry received — thank you!
+                      </h3>
+                      <p id="contact-success-summary" class="mt-1.5 text-sm text-emerald-900 leading-relaxed">
+                        We have received your request and will reach out within one business day.
+                      </p>
+                      <button
+                        id="contact-reset-btn"
+                        type="button"
+                        class="mt-4 inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-emerald-950 bg-white border border-emerald-300 hover:bg-emerald-100 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                      >
+                        Send Another Inquiry
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Form -->
+                <form id="contact-form" novalidate class="space-y-5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Name -->
+                    <div>
+                      <label for="contact-name" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                        Full Name <span class="text-red-600" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        autocomplete="name"
+                        required
+                        placeholder="Alex Morgan"
+                        aria-describedby="error-name"
+                        class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg placeholder:text-slate-400 focus:outline-none focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/20 transition-colors"
+                      />
+                      <p id="error-name" class="hidden mt-1.5 text-xs font-medium text-red-700 flex items-center gap-1.5">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10" />
+                          <line x1="12" y1="8" x2="12" y2="12" />
+                          <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <span>Please enter your full name (at least 2 characters).</span>
+                      </p>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                      <label for="contact-email" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                        Work Email <span class="text-red-600" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                        placeholder="alex@company.com"
+                        aria-describedby="error-email"
+                        class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg placeholder:text-slate-400 focus:outline-none focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/20 transition-colors"
+                      />
+                      <p id="error-email" class="hidden mt-1.5 text-xs font-medium text-red-700 flex items-center gap-1.5">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10" />
+                          <line x1="12" y1="8" x2="12" y2="12" />
+                          <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <span>Please enter a valid email address.</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Phone -->
+                    <div>
+                      <label for="contact-phone" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                        Phone Number <span class="text-slate-400 font-normal">(optional)</span>
+                      </label>
+                      <input
+                        id="contact-phone"
+                        name="phone"
+                        type="tel"
+                        autocomplete="tel"
+                        placeholder="+8801701464766"
+                        aria-describedby="error-phone"
+                        class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg placeholder:text-slate-400 focus:outline-none focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/20 transition-colors"
+                      />
+                      <p id="error-phone" class="hidden mt-1.5 text-xs font-medium text-red-700 flex items-center gap-1.5">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10" />
+                          <line x1="12" y1="8" x2="12" y2="12" />
+                          <line x1="12" y1="16" x2="12.01" y2="16" />
+                        </svg>
+                        <span>Please enter a valid phone number (at least 7 digits).</span>
+                      </p>
+                    </div>
+
+                    <!-- Plan / Service Interest -->
+                    <div>
+                      <label for="contact-plan" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                        Interested Package
+                      </label>
+                      <select
+                        id="contact-plan"
+                        name="plan"
+                        class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/20 transition-colors"
+                      >
+                        <option value="Free Consultation">Free Consultation</option>
+                        <option value="Basic ($950)">Basic ($950)</option>
+                        <option value="Standard ($1,850)">Standard ($1,850) — Most Popular</option>
+                        <option value="Premium ($3,200)">Premium ($3,200)</option>
+                        <option value="Custom Project">Custom Project</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Message -->
+                  <div>
+                    <label for="contact-message" class="block text-sm font-semibold text-navy-900 mb-1.5">
+                      Project Details <span class="text-red-600" aria-hidden="true">*</span>
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows="4"
+                      required
+                      placeholder="Briefly describe your business, current website (if any), and what you want to achieve."
+                      aria-describedby="error-message"
+                      class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg placeholder:text-slate-400 focus:outline-none focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/20 transition-colors resize-y"
+                    ></textarea>
+                    <p id="error-message" class="hidden mt-1.5 text-xs font-medium text-red-700 flex items-center gap-1.5">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      <span>Please share at least 10 characters about your project.</span>
+                    </p>
+                  </div>
+
+                  <div class="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <p class="text-xs text-slate-500">
+                      Response within 1 business day. Zero obligation.
+                    </p>
+                    <button
+                      type="submit"
+                      class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-cobalt-600 hover:bg-cobalt-700 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cobalt-600"
+                    >
+                      <span>Send Inquiry</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13" />
+                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                      </svg>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. Minimalist Footer -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-8 border-b border-white/10">
+          <div>
+            <a
+              href="#top"
+              class="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white"
+            >
+              <span>Kovrik Digital</span>
+            </a>
+            <p class="mt-1.5 text-sm text-slate-400">
+              Web architecture, local search, and automated booking for service businesses.
+            </p>
+          </div>
+
+          <nav aria-label="Footer" class="flex flex-wrap items-center gap-6 text-sm text-slate-300">
+            <a href="#services" class="hover:text-white transition-colors">Services</a>
+            <a href="#why-us" class="hover:text-white transition-colors">Why Us</a>
+            <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+            <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+            <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+          </nav>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-400">
+          <p>&copy; <span id="footer-year">2026</span> Kovrik Digital. All rights reserved.</p>
+          <p>Bangladesh · Serving Local &amp; Global Businesses</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick-Chat Widget (Bottom-Right Corner) -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+      <!-- Expandable Quick-Chat Popover -->
+      <div
+        id="whatsapp-popover"
+        role="dialog"
+        aria-label="WhatsApp quick chat"
+        class="hidden w-80 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden"
+      >
+        <div class="bg-navy-900 text-white px-4 py-3.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-display text-sm font-bold">Chat on WhatsApp</p>
+            <p class="text-xs text-slate-300">Typically replies within 15 minutes</p>
+          </div>
+          <button
+            id="whatsapp-close"
+            type="button"
+            aria-label="Close WhatsApp chat box"
+            class="w-8 h-8 rounded-md flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-4 space-y-3">
+          <label for="whatsapp-message" class="block text-xs font-medium text-slate-600">
+            Your message
+          </label>
+          <textarea
+            id="whatsapp-message"
+            rows="3"
+            class="w-full px-3 py-2 text-sm text-slate-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/20 resize-none"
+          >Hi Kovrik Digital, I'd like to book a free consultation for my business.</textarea>
+          <a
+            id="whatsapp-launch-link"
+            href="https://wa.me/8801701464766?text=Hi%20Kovrik%20Digital%2C%20I'd%20like%20to%20book%20a%20free%20consultation%20for%20my%20business."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#16A34A]"
+          >
+            <span>Open WhatsApp Chat</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Floating Trigger Button -->
+      <button
+        id="whatsapp-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="whatsapp-popover"
+        aria-label="Chat with us on WhatsApp"
+        class="w-13 h-13 p-3.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-lg transition-transform duration-150 ease-settle hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#16A34A]"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43Zm-8.46 18.33h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.88 9.88 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.9-9.91 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.07 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Vanilla JavaScript: Mobile Nav, Plan Sync, FAQ Accordion, Form Validation, WhatsApp Quick Chat -->
+    <script>
+      (function () {
+        'use strict';
+
+        // 1. Dynamic Footer Year
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        // 2. Mobile Navigation Drawer
+        var menuToggle = document.getElementById('mobile-menu-toggle');
+        var mobileMenu = document.getElementById('mobile-menu');
+        var iconOpen = document.getElementById('mobile-menu-icon-open');
+        var iconClose = document.getElementById('mobile-menu-icon-close');
+        var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function setMobileMenuOpen(isOpen) {
+          if (!menuToggle || !mobileMenu) return;
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+          mobileMenu.classList.toggle('hidden', !isOpen);
+          if (iconOpen && iconClose) {
+            iconOpen.classList.toggle('hidden', isOpen);
+            iconClose.classList.toggle('hidden', !isOpen);
+          }
+        }
+
+        if (menuToggle) {
+          menuToggle.addEventListener('click', function () {
+            var expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+            setMobileMenuOpen(!expanded);
+          });
+        }
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMobileMenuOpen(false);
+          });
+        });
+
+        // 3. Pricing Plan Selection -> Pre-fill Contact Form & Scroll Smoothly
+        var planButtons = document.querySelectorAll('[data-select-plan]');
+        var planSelect = document.getElementById('contact-plan');
+        var contactSection = document.getElementById('contact');
+        var nameInput = document.getElementById('contact-name');
+
+        planButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var chosenPlan = btn.getAttribute('data-select-plan');
+            if (planSelect && chosenPlan) {
+              planSelect.value = chosenPlan;
+            }
+            // Ensure form is visible if confirmation state was active
+            var successBox = document.getElementById('contact-success');
+            var formEl = document.getElementById('contact-form');
+            if (successBox && formEl) {
+              successBox.classList.add('hidden');
+              formEl.classList.remove('hidden');
+            }
+            if (contactSection) {
+              contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            if (nameInput) {
+              setTimeout(function () {
+                nameInput.focus({ preventScroll: true });
+              }, 350);
+            }
+          });
+        });
+
+        // 4. Interactive FAQ Accordion
+        var faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(function (item) {
+          var trigger = item.querySelector('.faq-trigger');
+          if (!trigger) return;
+
+          trigger.addEventListener('click', function () {
+            var isCurrentlyOpen = item.getAttribute('data-open') === 'true';
+
+            // Close all items for clean single-open accordion behavior
+            faqItems.forEach(function (otherItem) {
+              otherItem.setAttribute('data-open', 'false');
+              var otherBtn = otherItem.querySelector('.faq-trigger');
+              if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+            });
+
+            if (!isCurrentlyOpen) {
+              item.setAttribute('data-open', 'true');
+              trigger.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+
+        // 5. Contact Form Validation & Instant Confirmation Alert
+        var contactForm = document.getElementById('contact-form');
+        var successAlert = document.getElementById('contact-success');
+        var successSummary = document.getElementById('contact-success-summary');
+        var resetBtn = document.getElementById('contact-reset-btn');
+
+        var emailInput = document.getElementById('contact-email');
+        var phoneInput = document.getElementById('contact-phone');
+        var messageInput = document.getElementById('contact-message');
+
+        function setFieldError(inputEl, errorId, hasError) {
+          var errorEl = document.getElementById(errorId);
+          if (!inputEl || !errorEl) return;
+          if (hasError) {
+            errorEl.classList.remove('hidden');
+            inputEl.setAttribute('aria-invalid', 'true');
+            inputEl.classList.add('border-red-600', 'focus:border-red-600', 'focus:ring-red-600/20');
+            inputEl.classList.remove('border-slate-300', 'focus:border-cobalt-600', 'focus:ring-cobalt-600/20');
+          } else {
+            errorEl.classList.add('hidden');
+            inputEl.removeAttribute('aria-invalid');
+            inputEl.classList.remove('border-red-600', 'focus:border-red-600', 'focus:ring-red-600/20');
+            inputEl.classList.add('border-slate-300', 'focus:border-cobalt-600', 'focus:ring-cobalt-600/20');
+          }
+        }
+
+        function isValidEmail(value) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+        }
+
+        function isValidPhone(value) {
+          var trimmed = value.trim();
+          if (!trimmed) return true; // Optional field
+          var digits = trimmed.replace(/\D/g, '');
+          return digits.length >= 7 && digits.length <= 15;
+        }
+
+        if (nameInput) {
+          nameInput.addEventListener('input', function () {
+            if (nameInput.getAttribute('aria-invalid') === 'true') {
+              setFieldError(nameInput, 'error-name', nameInput.value.trim().length < 2);
+            }
+          });
+        }
+
+        if (emailInput) {
+          emailInput.addEventListener('input', function () {
+            if (emailInput.getAttribute('aria-invalid') === 'true') {
+              setFieldError(emailInput, 'error-email', !isValidEmail(emailInput.value));
+            }
+          });
+        }
+
+        if (phoneInput) {
+          phoneInput.addEventListener('input', function () {
+            if (phoneInput.getAttribute('aria-invalid') === 'true') {
+              setFieldError(phoneInput, 'error-phone', !isValidPhone(phoneInput.value));
+            }
+          });
+        }
+
+        if (messageInput) {
+          messageInput.addEventListener('input', function () {
+            if (messageInput.getAttribute('aria-invalid') === 'true') {
+              setFieldError(messageInput, 'error-message', messageInput.value.trim().length < 10);
+            }
+          });
+        }
+
+        if (contactForm) {
+          contactForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            var nameVal = nameInput ? nameInput.value.trim() : '';
+            var emailVal = emailInput ? emailInput.value.trim() : '';
+            var phoneVal = phoneInput ? phoneInput.value.trim() : '';
+            var messageVal = messageInput ? messageInput.value.trim() : '';
+            var selectedPlan = planSelect ? planSelect.value : 'Free Consultation';
+
+            var nameInvalid = nameVal.length < 2;
+            var emailInvalid = !isValidEmail(emailVal);
+            var phoneInvalid = !isValidPhone(phoneVal);
+            var messageInvalid = messageVal.length < 10;
+
+            setFieldError(nameInput, 'error-name', nameInvalid);
+            setFieldError(emailInput, 'error-email', emailInvalid);
+            setFieldError(phoneInput, 'error-phone', phoneInvalid);
+            setFieldError(messageInput, 'error-message', messageInvalid);
+
+            if (nameInvalid) {
+              nameInput.focus();
+              return;
+            }
+            if (emailInvalid) {
+              emailInput.focus();
+              return;
+            }
+            if (phoneInvalid) {
+              phoneInput.focus();
+              return;
+            }
+            if (messageInvalid) {
+              messageInput.focus();
+              return;
+            }
+
+            // Valid submission -> display instant confirmation alert
+            if (successSummary) {
+              successSummary.textContent =
+                'Thanks, ' +
+                nameVal +
+                '. Your inquiry regarding "' +
+                selectedPlan +
+                '" has been logged, and a confirmation copy is queued for ' +
+                emailVal +
+                '. Expect a reply within 1 business day.';
+            }
+
+            contactForm.classList.add('hidden');
+            if (successAlert) {
+              successAlert.classList.remove('hidden');
+            }
+            contactForm.reset();
+          });
+        }
+
+        if (resetBtn && contactForm && successAlert) {
+          resetBtn.addEventListener('click', function () {
+            successAlert.classList.add('hidden');
+            contactForm.classList.remove('hidden');
+            if (nameInput) nameInput.focus();
+          });
+        }
+
+        // 6. Floating WhatsApp Quick-Chat Widget
+        var waToggle = document.getElementById('whatsapp-toggle');
+        var waPopover = document.getElementById('whatsapp-popover');
+        var waClose = document.getElementById('whatsapp-close');
+        var waTextarea = document.getElementById('whatsapp-message');
+        var waLink = document.getElementById('whatsapp-launch-link');
+        var WA_PHONE = '8801701464766';
+
+        function setWhatsappOpen(isOpen) {
+          if (!waToggle || !waPopover) return;
+          waToggle.setAttribute('aria-expanded', String(isOpen));
+          waPopover.classList.toggle('hidden', !isOpen);
+          if (isOpen && waTextarea) {
+            waTextarea.focus();
+          }
+        }
+
+        function syncWhatsappHref() {
+          if (!waTextarea || !waLink) return;
+          var text = waTextarea.value.trim() || "Hi Kovrik Digital, I'd like to discuss a project.";
+          waLink.href = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(text);
+        }
+
+        if (waToggle) {
+          waToggle.addEventListener('click', function () {
+            var expanded = waToggle.getAttribute('aria-expanded') === 'true';
+            setWhatsappOpen(!expanded);
+          });
+        }
+
+        if (waClose) {
+          waClose.addEventListener('click', function () {
+            setWhatsappOpen(false);
+          });
+        }
+
+        if (waTextarea) {
+          waTextarea.addEventListener('input', syncWhatsappHref);
+        }
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') {
+            setWhatsappOpen(false);
+            setMobileMenuOpen(false);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
